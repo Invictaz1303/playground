@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the "stats" feature. All names must start with "stats_". Thai text only. -->
+<resources>
+    <string name="stats_source_title">ข้อมูลที่ใช้</string>
+    <string name="stats_count_label">จำนวนงวดย้อนหลัง</string>
+    <string name="stats_count_option">%1$d งวด</string>
+    <string name="stats_range">ใช้ผลรางวัล %1$d งวด ตั้งแต่ %2$s ถึง %3$s</string>
+    <string name="stats_partial">โหลดได้ %1$d จาก %2$d งวดที่ขอ</string>
+    <string name="stats_loading_progress">กำลังโหลดผลรางวัลย้อนหลัง %1$d/%2$d งวด</string>
+    <string name="stats_loading">กำลังโหลดผลรางวัลย้อนหลัง…</string>
+    <string name="stats_refresh_failed_title">อัปเดตข้อมูลไม่สำเร็จ</string>
+    <string name="stats_refresh_failed">กำลังแสดงข้อมูลที่บันทึกไว้ในเครื่อง (%1$s)</string>
+    <string name="stats_empty">ยังไม่มีผลรางวัลย้อนหลัง แตะ “รีเฟรช” เพื่อโหลดข้อมูล</string>
+    <string name="stats_kind_label">ประเภทเลข</string>
+    <string name="stats_top_title">%1$s ที่ออกบ่อยที่สุดในช่วงนี้</string>
+    <string name="stats_bottom_title">%1$s ที่ออกน้อยที่สุดในช่วงนี้ (เฉพาะเลขที่เคยออก)</string>
+    <string name="stats_count_times">%1$d ครั้ง</string>
+    <string name="stats_last_seen">ออกล่าสุด %1$s</string>
+    <string name="stats_samples">นับจากเลขที่ออกทั้งหมด %1$d ตัว ใน %2$d งวด</string>
+    <string name="stats_never_title">เลขที่ยังไม่ออกในช่วงนี้</string>
+    <string name="stats_never_count">ยังไม่ออกเลย %1$d จาก %2$d เลขที่เป็นไปได้</string>
+    <string name="stats_never_note">เลขที่ยังไม่ออกไม่ได้ “ถึงคิว” และเลขที่ออกบ่อยก็ไม่ได้ “มาแรง” ทุกงวดเริ่มนับใหม่ โอกาสเท่ากันทุกเลข</string>
+    <string name="stats_digit_title">ความถี่ของเลข 0–9 ในแต่ละหลัก</string>
+    <string name="stats_digit_position">หลักที่ %1$d (นับจากซ้าย)</string>
+    <string name="stats_bar_description">%1$s ออก %2$d ครั้ง</string>
+</resources>

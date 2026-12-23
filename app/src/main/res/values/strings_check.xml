@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the "check" feature. All names must start with "check_". Thai text only. -->
+<resources>
+    <!-- Draw picker -->
+    <string name="check_latest_draw">งวดล่าสุด</string>
+    <string name="check_pick_draw_title">เลือกงวดที่ต้องการตรวจ</string>
+    <string name="check_pick_draw">เลือกงวด</string>
+    <string name="check_loading_draw">กำลังโหลดผลรางวัล…</string>
+    <string name="check_refresh_failed">อัปเดตผลรางวัลไม่สำเร็จ กำลังแสดงข้อมูลที่โหลดไว้ก่อนหน้า</string>
+
+    <!-- Number input -->
+    <string name="check_input_title">ตรวจเลขสลากของคุณ</string>
+    <string name="check_input_label">เลขสลาก 6 หลัก</string>
+    <string name="check_input_placeholder">000000</string>
+    <string name="check_input_counter">%1$d/6 หลัก</string>
+    <string name="check_input_error">กรุณากรอกเลขสลากให้ครบ 6 หลัก</string>
+    <string name="check_input_wait_draw">รอโหลดผลรางวัลก่อน จึงจะตรวจได้</string>
+    <string name="check_action_check">ตรวจรางวัล</string>
+    <string name="check_action_scan">สแกนสลาก</string>
+
+    <!-- Scanner -->
+    <string name="check_scan_title">สแกนสลาก 1 ใบ</string>
+    <string name="check_scan_hint">วางสลากให้เห็นเลข 6 หลักชัดเจน แล้วกดถ่ายภาพ</string>
+    <string name="check_scan_processing">กำลังอ่านเลขจากภาพ…</string>
+    <string name="check_scan_not_found">ไม่พบเลขสลาก 6 หลักในภาพ ลองถ่ายใหม่ให้ชัดและใกล้ขึ้น หรือกรอกเลขเอง</string>
+    <string name="check_scan_failed">อ่านภาพไม่สำเร็จ กรุณาลองใหม่ หรือกรอกเลขเอง</string>
+    <string name="check_scan_choose_title">พบหลายเลขในภาพ</string>
+    <string name="check_scan_choose_message">แตะเลขที่ตรงกับสลากของคุณ</string>
+    <string name="check_scan_verify">เลขนี้อ่านจากภาพ โปรดตรวจทานกับสลากจริงอีกครั้ง</string>
+
+    <!-- Result -->
+    <string name="check_result_title">ผลการตรวจ</string>
+    <string name="check_result_win">ยินดีด้วย! ถูกรางวัล</string>
+    <string name="check_result_lose">ไม่ถูกรางวัล</string>
+    <string name="check_result_lose_message">เลขนี้ไม่ตรงกับรางวัลใดในงวดนี้</string>
+    <string name="check_result_pending">ยังสรุปผลไม่ได้</string>
+    <string name="check_result_pending_message">ผลรางวัลงวดนี้ยังออกไม่ครบ เลขนี้ยังไม่ตรงกับรางวัลที่ประกาศแล้ว กรุณารีเฟรชแล้วตรวจอีกครั้งภายหลัง</string>
+    <string name="check_result_may_win_more">ผลรางวัลงวดนี้ยังออกไม่ครบ อาจถูกรางวัลเพิ่มเมื่อผลออกครบ กรุณาตรวจอีกครั้งภายหลัง</string>
+    <string name="check_result_reference_note">ผลตรวจนี้ใช้เพื่ออ้างอิงเท่านั้น โปรดตรวจสอบกับผลรางวัลทางการของสำนักงานสลากกินแบ่งรัฐบาลอีกครั้ง</string>
+    <string name="check_result_total">รวมเงินรางวัล</string>
+    <string name="check_result_matched">เลขที่ตรง: %1$s</string>
+    <string name="check_result_official_note">ผลตรวจนี้ใช้เพื่ออ้างอิงเท่านั้น โปรดตรวจสอบกับผลรางวัลทางการของสำนักงานสลากกินแบ่งรัฐบาลอีกครั้งก่อนขึ้นเงิน</string>
+
+    <!-- Draw results card -->
+    <string name="check_prize_each">รางวัลละ %1$s</string>
+    <string name="check_prize_count_each">%1$d รางวัล รางวัลละ %2$s</string>
+    <string name="check_prize_not_announced">ยังไม่ประกาศ</string>
+    <string name="check_draw_incomplete">ผลรางวัลงวดนี้ยังออกไม่ครบทุกรางวัล ลองรีเฟรชอีกครั้งภายหลัง</string>
+    <string name="check_expand">แสดงเลขทั้งหมด</string>
+    <string name="check_collapse">ซ่อนเลข</string>
+</resources>

@@ -1,0 +1,72 @@
+{
+ "status": "success",
+ "response": {
+  "date": "1 มกราคม 2569",
+  "endpoint": "",
+  "prizes": [
+   {
+    "id": "prizeFirst",
+    "name": "x",
+    "reward": "1",
+    "amount": 1,
+    "number": [
+     "xxxxxx"
+    ]
+   },
+   {
+    "id": "prizeFirstNear",
+    "name": "x",
+    "reward": "1",
+    "amount": 2,
+    "number": [
+     "xxxxxx",
+     "xxxxxx"
+    ]
+   },
+   {
+    "id": "prizeSecond",
+    "name": "x",
+    "reward": "1",
+    "amount": 5,
+    "number": [
+     "xxxxxx",
+     "xxxxxx",
+     "xxxxxx",
+     "xxxxxx",
+     "xxxxxx"
+    ]
+   }
+  ],
+  "runningNumbers": [
+   {
+    "id": "runningNumberFrontThree",
+    "name": "x",
+    "reward": "1",
+    "amount": 2,
+    "number": [
+     "xxx",
+     "xxx"
+    ]
+   },
+   {
+    "id": "runningNumberBackThree",
+    "name": "x",
+    "reward": "1",
+    "amount": 2,
+    "number": [
+     "xxx",
+     "xxx"
+    ]
+   },
+   {
+    "id": "runningNumberBackTwo",
+    "name": "x",
+    "reward": "1",
+    "amount": 1,
+    "number": [
+     "xx"
+    ]
+   }
+  ]
+ }
+}
