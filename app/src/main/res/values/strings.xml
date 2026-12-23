@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SHARED strings (owned by the scaffold). Feature-specific strings go in the feature's own file:
+     strings_check.xml (prefix check_), strings_random.xml (random_), strings_panel.xml (panel_),
+     strings_stats.xml (stats_), strings_camera.xml (camera_). Do not add feature strings here. -->
+<resources>
+    <string name="app_name">สแกนหวย</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_check">ตรวจหวย</string>
+    <string name="tab_random">สุ่มเลข</string>
+    <string name="tab_panel">สแกนแผง</string>
+    <string name="tab_stats">สถิติ</string>
+
+    <!-- Top bar titles -->
+    <string name="title_check">ตรวจสลากกินแบ่งรัฐบาล</string>
+    <string name="title_random">สุ่มเลข</string>
+    <string name="title_panel">สแกนแผงสลาก</string>
+    <string name="title_stats">สถิติย้อนหลัง</string>
+
+    <!-- Common actions -->
+    <string name="action_retry">ลองใหม่</string>
+    <string name="action_ok">ตกลง</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_close">ปิด</string>
+    <string name="action_delete">ลบ</string>
+    <string name="action_edit">แก้ไข</string>
+    <string name="action_save">บันทึก</string>
+    <string name="action_clear">ล้าง</string>
+    <string name="action_refresh">รีเฟรช</string>
+
+    <!-- Common states -->
+    <string name="state_loading">กำลังโหลด…</string>
+    <string name="state_empty">ยังไม่มีข้อมูล</string>
+
+    <!-- Errors (see ui/common/ErrorMessages.kt) -->
+    <string name="error_network">เชื่อมต่ออินเทอร์เน็ตไม่ได้ กรุณาตรวจสอบการเชื่อมต่อแล้วลองใหม่</string>
+    <string name="error_not_found">ยังไม่มีผลรางวัลของงวดนี้</string>
+    <string name="error_not_found_date">ไม่พบผลรางวัลงวดวันที่ %1$s</string>
+    <string name="error_parse">อ่านข้อมูลผลรางวัลไม่ได้ กรุณาลองใหม่ภายหลัง</string>
+    <string name="error_unknown">เกิดข้อผิดพลาด กรุณาลองใหม่</string>
+
+    <!-- Units -->
+    <string name="unit_baht">บาท</string>
+    <string name="unit_tickets">ใบ</string>
+    <string name="unit_draws">งวด</string>
+    <string name="unit_times">ครั้ง</string>
+
+    <!-- HONESTY: shown wherever the app talks about chances. Never weaken these texts. -->
+    <string name="honesty_title">ความจริงเรื่องโอกาสถูกรางวัล</string>
+    <string name="honesty_equal_chance">สลากทุกใบ ทุกเลข มีโอกาสถูกรางวัลเท่ากันทุกประการ ไม่มีเลขใดมีโอกาสถูกมากกว่าเลขอื่น</string>
+    <string name="honesty_stats_disclaimer">สถิติย้อนหลัง เพื่อความบันเทิง ไม่ได้เพิ่มโอกาสถูก</string>
+    <string name="honesty_set_explainer">การเลือกหลายใบที่เลขท้ายและเลขหน้าไม่ซ้ำกัน ช่วยเพิ่มโอกาส “ถูกอย่างน้อย 1 รางวัล” ได้เล็กน้อย แต่เงินรางวัลคาดหวังต่อใบยังเท่าเดิม</string>
+    <string name="responsible_play_title">เล่นอย่างรับผิดชอบ</string>
+    <string name="responsible_play">ซื้อเท่าที่ไหว เล่นเพื่อความบันเทิง ผู้ซื้อควรมีอายุ 20 ปีขึ้นไป</string>
+    <string name="privacy_photo">รูปภาพถูกประมวลผลในเครื่องของคุณเท่านั้น ไม่มีการอัปโหลด</string>
+</resources>
