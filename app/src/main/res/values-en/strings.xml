@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Dice Roller</string>
+
+    <!-- Tabs -->
+    <string name="tab_roll">Roll</string>
+    <string name="tab_games">Games</string>
+    <string name="tab_history">History</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Common actions -->
+    <string name="action_add">Add</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear">Clear all dice</string>
+    <string name="action_clear_history">Clear history</string>
+    <string name="action_save_preset">Save this dice set</string>
+    <string name="action_exit_game">Exit game</string>
+    <string name="action_roll">Roll</string>
+    <string name="action_roll_again" tools:ignore="PluralsCandidate">Roll again (%1$d left)</string>
+    <string name="action_reroll_unlocked">Reroll unlocked dice</string>
+    <string name="action_new_round">New round</string>
+    <string name="action_lock_die">Lock die</string>
+    <string name="action_unlock_die">Unlock die</string>
+
+    <!-- Dice -->
+    <string name="die_name_coin">Coin</string>
+    <string name="die_name_fudge">Plus/minus</string>
+    <string name="coin_heads">heads</string>
+    <string name="coin_tails">tails</string>
+    <string name="coin_heads_short">H</string>
+    <string name="coin_tails_short">T</string>
+    <string name="fudge_plus">plus</string>
+    <string name="fudge_minus">minus</string>
+    <string name="fudge_blank">blank</string>
+    <string name="state_locked">Locked</string>
+    <string name="state_dropped">Not counted</string>
+
+    <!-- Roll screen -->
+    <string name="roll_title">Dice Roller</string>
+    <string name="roll_empty_pool_hint">Pick dice below or type notation such as 2d6+3, then tap Roll.</string>
+    <string name="roll_ready_hint">Ready. Tap Roll.</string>
+    <string name="roll_ready_shake_hint">Ready. Tap Roll or shake your device.</string>
+    <string name="roll_lock_hint">Tap a die to lock it so it is not rerolled.</string>
+    <string name="roll_in_progress">Rolling</string>
+    <string name="roll_total_label">Total of %1$s</string>
+    <string name="roll_dropped">Not counted: %1$s</string>
+    <string name="roll_luck">Luckier than %1$d%% of possible results</string>
+    <string name="roll_modifier">Modifier</string>
+    <string name="roll_custom_die">Custom</string>
+    <string name="pool_empty">No dice selected</string>
+    <string name="pool_range">Min %1$s · Max %2$s</string>
+    <string name="pool_average">Average %1$s</string>
+    <plurals name="pool_dice_count">
+        <item quantity="one">%1$d of %2$d die</item>
+        <item quantity="other">%1$d of %2$d dice</item>
+    </plurals>
+
+    <!-- Notation -->
+    <string name="notation_label">Dice notation</string>
+    <string name="notation_help" formatted="false">For example 3d6, 2d20kh1, 4dF, d%, 1d20+5</string>
+    <string name="notation_error_empty">Nothing typed yet</string>
+    <string name="notation_error_too_long">The text is too long</string>
+    <string name="notation_error_syntax">Not valid notation. Try something like 2d6+3</string>
+    <string name="notation_error_no_dice">Add at least one die</string>
+    <string name="notation_error_count">Each die type needs between 1 and 40 dice</string>
+    <string name="notation_error_too_many">You can roll at most 40 dice in total</string>
+    <string name="notation_error_sides">Sides must be between 2 and 1000</string>
+    <string name="notation_error_keep">The keep count (kh/kl) cannot exceed the number of dice</string>
+    <string name="notation_error_modifier">The modifier must be between -9999 and 9999</string>
+    <string name="notation_error_negative_dice">Dice cannot be subtracted, only numbers</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_custom_die_title">Custom die</string>
+    <string name="dialog_custom_die_label">Number of sides</string>
+    <string name="dialog_custom_die_help">Enter a number from %1$d to %2$d</string>
+    <string name="dialog_save_preset_title">Save dice set</string>
+    <string name="dialog_save_preset_label">Name</string>
+    <string name="dialog_delete_preset_title">Delete dice set?</string>
+    <string name="dialog_delete_preset_message">“%1$s” will be removed from My dice sets.</string>
+    <string name="dialog_clear_history_title">Clear all history?</string>
+    <string name="dialog_clear_history_message">All past rolls and statistics will be deleted. This cannot be undone.</string>
+
+    <!-- Messages -->
+    <string name="message_preset_saved">Dice set saved. Find it on the Games tab.</string>
+    <string name="message_preset_deleted">Dice set deleted</string>
+    <string name="message_history_cleared">History cleared</string>
+    <string name="message_dice_limit">You can roll at most 40 dice at once</string>
+
+    <!-- Games -->
+    <string name="games_title">Games</string>
+    <string name="games_builtin_header">Built-in games</string>
+    <string name="games_saved_header">My dice sets</string>
+    <string name="games_saved_empty">No saved dice sets yet. Tap the bookmark icon on the Roll tab to save one.</string>
+    <string name="game_hi_lo_title">Hi-Lo</string>
+    <string name="game_hi_lo_desc">3 dice: Low 3–10 · Hi-Lo 11 · High 12–18 · Triples</string>
+    <string name="game_two_dice_title">Two-dice board game</string>
+    <string name="game_two_dice_desc">2 dice for moving pieces, with doubles called out</string>
+    <string name="game_d20_check_title">D20 check</string>
+    <string name="game_d20_check_desc">Roll one D20. 20 is a critical, 1 is a fumble.</string>
+    <string name="game_d20_advantage_title">D20 with advantage</string>
+    <string name="game_d20_advantage_desc">Roll two D20 and keep the higher</string>
+    <string name="game_d20_disadvantage_title">D20 with disadvantage</string>
+    <string name="game_d20_disadvantage_desc">Roll two D20 and keep the lower</string>
+    <string name="game_poker_dice_title">Poker dice</string>
+    <string name="game_poker_dice_desc">5 dice, up to 3 rolls. Tap the dice you want to hold.</string>
+    <string name="game_coin_flip_title">Coin flip</string>
+    <string name="game_coin_flip_desc">Heads or tails</string>
+    <string name="game_percentile_title">Percentile (D100)</string>
+    <string name="game_percentile_desc">A number from 1 to 100</string>
+    <string name="game_fudge_title">Plus/minus dice (dF)</string>
+    <string name="game_fudge_desc">4 dice with plus, minus and blank faces</string>
+
+    <!-- Outcomes -->
+    <string name="outcome_hilo_low">Low (%1$d)</string>
+    <string name="outcome_hilo_high">High (%1$d)</string>
+    <string name="outcome_hilo_eleven">Hi-Lo (%1$d)</string>
+    <string name="outcome_hilo_triple">Triple %1$d</string>
+    <string name="outcome_hilo_pair">Pair of %1$d</string>
+    <string name="outcome_sum">Total %1$d</string>
+    <string name="outcome_double">Double %1$d!</string>
+    <string name="outcome_d20_critical">Critical!</string>
+    <string name="outcome_d20_fumble">Fumble!</string>
+    <string name="outcome_d20_natural">Rolled %1$d</string>
+    <string name="outcome_d20_total">Total %1$d</string>
+    <string name="outcome_d20_advantage">Advantage</string>
+    <string name="outcome_d20_disadvantage">Disadvantage</string>
+    <string name="outcome_d20_discarded">Dropped %1$d</string>
+    <string name="outcome_poker_roll">Roll %1$d of %2$d</string>
+    <string name="outcome_coin_heads">Heads</string>
+    <string name="outcome_coin_tails">Tails</string>
+    <string name="outcome_coin_count">Heads %1$d · Tails %2$d</string>
+    <string name="outcome_percentile">%1$d%%</string>
+    <string name="outcome_fudge_positive">+%1$d</string>
+    <string name="outcome_fudge_negative">−%1$d</string>
+    <string name="outcome_fudge_zero">0</string>
+    <string name="outcome_fudge_counts">Plus %1$d · Blank %2$d · Minus %3$d</string>
+    <string name="poker_nothing">Nothing</string>
+    <string name="poker_pair">One pair</string>
+    <string name="poker_two_pair">Two pair</string>
+    <string name="poker_three_of_a_kind">Three of a kind</string>
+    <string name="poker_small_straight">Small straight</string>
+    <string name="poker_large_straight">Large straight</string>
+    <string name="poker_full_house">Full house</string>
+    <string name="poker_four_of_a_kind">Four of a kind</string>
+    <string name="poker_five_of_a_kind">Five of a kind</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_empty">No rolls yet. Your results will show up here.</string>
+    <string name="history_stats_header">Statistics</string>
+    <string name="history_list_header">Recent rolls</string>
+    <string name="history_more_dice">+%1$d</string>
+    <string name="stats_rolls">Rolls</string>
+    <string name="stats_dice">Dice</string>
+    <string name="stats_average">Average total</string>
+    <string name="stats_luck">Average luck</string>
+    <string name="percent_value">%1$d%%</string>
+    <plurals name="stats_chart_title">
+        <item quantity="one">Face frequency of %1$s (%2$d die)</item>
+        <item quantity="other">Face frequency of %1$s (%2$d dice)</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance_header">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Wallpaper colours</string>
+    <string name="settings_dynamic_color_summary">Use the device colour palette (Android 12 and up)</string>
+    <string name="settings_dice_color">Dice colour</string>
+    <string name="dice_color_ivory">Ivory</string>
+    <string name="dice_color_red">Red</string>
+    <string name="dice_color_blue">Blue</string>
+    <string name="dice_color_green">Green</string>
+    <string name="dice_color_purple">Purple</string>
+    <string name="dice_color_black">Black</string>
+    <string name="settings_animation_speed">Animation speed</string>
+    <string name="settings_animation_fast">Fast</string>
+    <string name="settings_animation_normal">Normal</string>
+    <string name="settings_animation_off">Off</string>
+    <string name="settings_feedback_header">Sound and feedback</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_sound_summary">Play a dice clatter when rolling</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="settings_haptics_summary">A light buzz on each roll and result</string>
+    <string name="settings_shake">Shake to roll</string>
+    <string name="settings_shake_summary">Shake the device on the Roll tab to roll the dice</string>
+    <string name="settings_keep_screen_on">Keep screen on</string>
+    <string name="settings_keep_screen_on_summary">The screen stays awake while you play</string>
+    <string name="settings_about_header">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_about_text">A dice roller for board games, role-playing games and party games. It uses the system\'s secure random generator, works offline and collects no personal data.</string>
+
+    <!-- Accessibility -->
+    <string name="cd_die_result">%1$s rolled %2$s</string>
+    <string name="cd_total">Total %1$s</string>
+    <string name="cd_add_die">Add %1$s</string>
+    <string name="cd_remove_die">Remove %1$s</string>
+    <string name="cd_modifier_increase">Increase modifier</string>
+    <string name="cd_modifier_decrease">Decrease modifier</string>
+    <string name="cd_modifier_value">Modifier %1$s</string>
+    <string name="cd_delete_preset">Delete dice set %1$s</string>
+    <string name="cd_frequency_chart">Bar chart of how often each face of %1$s came up</string>
+    <plurals name="cd_die_in_pool">
+        <item quantity="one">%1$s, %2$d die</item>
+        <item quantity="other">%1$s, %2$d dice</item>
+    </plurals>
+</resources>
