@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ทอยเต๋า</string>
+
+    <!-- Tabs -->
+    <string name="tab_roll">ทอย</string>
+    <string name="tab_games">เกม</string>
+    <string name="tab_history">ประวัติ</string>
+    <string name="tab_settings">ตั้งค่า</string>
+
+    <!-- Common actions -->
+    <string name="action_add">เพิ่ม</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_save">บันทึก</string>
+    <string name="action_delete">ลบ</string>
+    <string name="action_clear">ล้างลูกเต๋าทั้งหมด</string>
+    <string name="action_undo">เลิกทำ</string>
+    <string name="action_clear_history">ล้างประวัติ</string>
+    <string name="action_save_preset">บันทึกชุดเต๋านี้</string>
+    <string name="action_exit_game">ออกจากเกม</string>
+    <string name="action_roll">ทอย</string>
+    <string name="action_roll_again">ทอยอีกครั้ง (เหลือ %1$d)</string>
+    <string name="action_reroll_unlocked">ทอยซ้ำเฉพาะลูกที่ไม่ได้ล็อก</string>
+    <string name="action_new_round">เริ่มรอบใหม่</string>
+    <string name="action_lock_die">ล็อกลูกเต๋า</string>
+    <string name="action_unlock_die">ปลดล็อกลูกเต๋า</string>
+
+    <!-- Dice -->
+    <string name="die_name_coin">เหรียญ</string>
+    <string name="die_name_fudge">บวก/ลบ</string>
+    <string name="coin_heads">หัว</string>
+    <string name="coin_tails">ก้อย</string>
+    <string name="coin_heads_short">หัว</string>
+    <string name="coin_tails_short">ก้อย</string>
+    <string name="fudge_plus">บวก</string>
+    <string name="fudge_minus">ลบ</string>
+    <string name="fudge_blank">ว่าง</string>
+    <string name="state_locked">ล็อกอยู่</string>
+    <string name="state_dropped">ไม่นับแต้ม</string>
+
+    <!-- Roll screen -->
+    <string name="roll_title">ทอยเต๋า</string>
+    <string name="roll_empty_pool_hint">เลือกลูกเต๋าด้านล่าง หรือพิมพ์สูตร เช่น 2d6+3 แล้วกดทอย</string>
+    <string name="roll_ready_hint">พร้อมแล้ว กดปุ่มทอยได้เลย</string>
+    <string name="roll_ready_shake_hint">พร้อมแล้ว กดปุ่มทอยหรือเขย่าเครื่องได้เลย</string>
+    <string name="roll_lock_hint">แตะลูกเต๋าเพื่อล็อกไว้ไม่ให้ทอยซ้ำ</string>
+    <string name="roll_hold_hint">แตะลูกที่อยากเก็บไว้ แล้วทอยลูกที่เหลืออีกครั้ง</string>
+    <string name="roll_in_progress">กำลังทอย</string>
+    <string name="roll_total_label">ผลรวม %1$s</string>
+    <string name="roll_total_label_plain">ผลรวม</string>
+    <string name="roll_dropped">ไม่นับ: %1$s</string>
+    <string name="roll_luck">แต้มนี้ดีกว่า %1$d%% ของผลที่เป็นไปได้ทั้งหมด</string>
+    <string name="roll_modifier">ตัวปรับแต้ม</string>
+    <string name="roll_custom_die">กำหนดเอง</string>
+    <string name="pool_empty">ยังไม่ได้เลือกลูกเต๋า</string>
+    <string name="pool_range">ผลรวม %1$s ถึง %2$s</string>
+    <string name="pool_average">เฉลี่ย %1$s</string>
+    <plurals name="pool_dice_count">
+        <item quantity="other">%1$d จาก %2$d ลูก</item>
+    </plurals>
+
+    <!-- Notation -->
+    <string name="notation_label">พิมพ์สูตรเต๋า</string>
+    <string name="notation_placeholder" translatable="false">2d6+1d20-3</string>
+    <string name="notation_help" formatted="false">เช่น 3d6, 2d20kh1, 4dF, d%, 1d20+5</string>
+    <string name="notation_error_empty">ยังไม่ได้พิมพ์อะไร</string>
+    <string name="notation_error_too_long">ข้อความยาวเกินไป</string>
+    <string name="notation_error_syntax">สูตรไม่ถูกต้อง ลองพิมพ์แบบ 2d6+3</string>
+    <string name="notation_error_no_dice">ต้องมีลูกเต๋าอย่างน้อย 1 ลูก</string>
+    <string name="notation_error_count">จำนวนลูกเต๋าแต่ละชนิดต้องอยู่ระหว่าง 1 ถึง 40</string>
+    <string name="notation_error_too_many">รวมแล้วทอยได้ไม่เกิน 40 ลูก</string>
+    <string name="notation_error_sides">จำนวนหน้าต้องอยู่ระหว่าง 2 ถึง 1000</string>
+    <string name="notation_error_keep">จำนวนที่เก็บ (kh/kl) ต้องไม่เกินจำนวนลูกเต๋า</string>
+    <string name="notation_error_modifier">ตัวปรับแต้มต้องอยู่ระหว่าง -9999 ถึง 9999</string>
+    <string name="notation_error_negative_dice">ลบด้วยลูกเต๋าไม่ได้ ลบได้เฉพาะตัวเลข</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_custom_die_title">ลูกเต๋ากำหนดเอง</string>
+    <string name="dialog_custom_die_label">จำนวนหน้า</string>
+    <string name="dialog_custom_die_help">ใส่ตัวเลข %1$d ถึง %2$d</string>
+    <string name="dialog_save_preset_title">บันทึกชุดเต๋า</string>
+    <string name="dialog_save_preset_label">ชื่อชุดเต๋า</string>
+    <string name="dialog_delete_preset_title">ลบชุดเต๋า?</string>
+    <string name="dialog_delete_preset_message">ลบ “%1$s” ออกจากชุดเต๋าของฉัน</string>
+    <string name="dialog_clear_history_title">ล้างประวัติทั้งหมด?</string>
+    <string name="dialog_clear_history_message">ประวัติการทอยและสถิติทั้งหมดจะถูกลบ และกู้คืนไม่ได้</string>
+
+    <!-- Messages -->
+    <string name="message_preset_saved">บันทึกชุดเต๋าแล้ว ดูได้ที่แท็บเกม</string>
+    <string name="message_preset_deleted">ลบชุดเต๋าแล้ว</string>
+    <string name="message_history_cleared">ล้างประวัติแล้ว</string>
+    <string name="message_pool_cleared">ล้างลูกเต๋าแล้ว</string>
+    <string name="message_dice_limit">ทอยได้สูงสุด 40 ลูกต่อครั้ง</string>
+
+    <!-- Games -->
+    <string name="games_title">เกม</string>
+    <string name="games_builtin_header">เกมพร้อมเล่น</string>
+    <string name="games_saved_header">ชุดเต๋าของฉัน</string>
+    <string name="games_saved_empty">ยังไม่มีชุดเต๋าที่บันทึกไว้ กดไอคอนบุ๊กมาร์กในหน้าทอยเพื่อบันทึก</string>
+    <string name="game_hi_lo_title">ไฮโล</string>
+    <string name="game_hi_lo_desc">เต๋า 3 ลูก: ต่ำ 3–10 · ไฮโล 11 · สูง 12–18 · ตอง</string>
+    <string name="game_two_dice_title">เกมกระดาน 2 ลูก</string>
+    <string name="game_two_dice_desc">เต๋า 2 ลูกสำหรับเดินหมาก แจ้งเมื่อออกแต้มคู่</string>
+    <string name="game_d20_check_title">เช็ก D20</string>
+    <string name="game_d20_check_desc">ทอย D20 หนึ่งลูก 20 คือคริติคอล 1 คือพลาด</string>
+    <string name="game_d20_advantage_title">D20 ได้เปรียบ</string>
+    <string name="game_d20_advantage_desc">ทอย D20 สองลูก ใช้ลูกที่สูงกว่า</string>
+    <string name="game_d20_disadvantage_title">D20 เสียเปรียบ</string>
+    <string name="game_d20_disadvantage_desc">ทอย D20 สองลูก ใช้ลูกที่ต่ำกว่า</string>
+    <string name="game_poker_dice_title">โป๊กเกอร์ลูกเต๋า</string>
+    <string name="game_poker_dice_desc">เต๋า 5 ลูก ทอยได้ 3 ครั้ง แตะเพื่อเก็บลูกที่ต้องการ</string>
+    <string name="game_coin_flip_title">โยนเหรียญ</string>
+    <string name="game_coin_flip_desc">หัวหรือก้อย</string>
+    <string name="game_percentile_title">เปอร์เซ็นต์ (D100)</string>
+    <string name="game_percentile_desc">สุ่มเลข 1–100</string>
+    <string name="game_fudge_title">เต๋าบวกลบ (dF)</string>
+    <string name="game_fudge_desc">เต๋า 4 ลูก หน้าบวก ลบ และว่าง</string>
+
+    <!-- Outcomes -->
+    <string name="outcome_hilo_low">ต่ำ (%1$d)</string>
+    <string name="outcome_hilo_high">สูง (%1$d)</string>
+    <string name="outcome_hilo_eleven">ไฮโล (%1$d)</string>
+    <string name="outcome_hilo_triple">ตอง %1$d</string>
+    <string name="outcome_hilo_pair">คู่ %1$d</string>
+    <string name="outcome_sum">รวม %1$d</string>
+    <string name="outcome_double">ออกคู่ %1$d!</string>
+    <string name="outcome_d20_critical">คริติคอล!</string>
+    <string name="outcome_d20_fumble">พลาดยับ!</string>
+    <string name="outcome_d20_natural">ออก %1$d</string>
+    <string name="outcome_d20_total">รวม %1$d</string>
+    <string name="outcome_d20_advantage">ได้เปรียบ</string>
+    <string name="outcome_d20_disadvantage">เสียเปรียบ</string>
+    <string name="outcome_d20_discarded">ทิ้ง %1$d</string>
+    <string name="outcome_poker_roll">ทอยครั้งที่ %1$d/%2$d</string>
+    <string name="outcome_coin_heads">หัว</string>
+    <string name="outcome_coin_tails">ก้อย</string>
+    <string name="outcome_coin_count">หัว %1$d · ก้อย %2$d</string>
+    <string name="outcome_percentile">%1$d%%</string>
+    <string name="outcome_fudge_positive">+%1$d</string>
+    <string name="outcome_fudge_negative">−%1$d</string>
+    <string name="outcome_fudge_zero">0</string>
+    <string name="outcome_fudge_counts">บวก %1$d · ว่าง %2$d · ลบ %3$d</string>
+    <string name="poker_nothing">ไม่เข้าชุด</string>
+    <string name="poker_pair">หนึ่งคู่</string>
+    <string name="poker_two_pair">สองคู่</string>
+    <string name="poker_three_of_a_kind">ตอง</string>
+    <string name="poker_small_straight">เรียงเล็ก</string>
+    <string name="poker_large_straight">เรียงใหญ่</string>
+    <string name="poker_full_house">ฟูลเฮาส์</string>
+    <string name="poker_four_of_a_kind">สี่ลูกเหมือนกัน</string>
+    <string name="poker_five_of_a_kind">ห้าลูกเหมือนกัน</string>
+
+    <!-- History -->
+    <string name="history_title">ประวัติ</string>
+    <string name="history_empty">ยังไม่มีประวัติ ทอยเต๋าแล้วผลจะมาอยู่ที่นี่</string>
+    <string name="history_stats_header">สถิติ</string>
+    <string name="history_list_header">การทอยล่าสุด</string>
+    <string name="history_more_dice">+%1$d</string>
+    <string name="stats_rolls">จำนวนครั้ง</string>
+    <string name="stats_dice">จำนวนลูก</string>
+    <string name="stats_average">ผลรวมเฉลี่ย</string>
+    <string name="stats_luck">ดวงเฉลี่ย</string>
+    <string name="percent_value">%1$d%%</string>
+    <plurals name="stats_chart_title">
+        <item quantity="other">ความถี่ของแต่ละหน้า %1$s (%2$d ลูก)</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_title">ตั้งค่า</string>
+    <string name="settings_appearance_header">หน้าตา</string>
+    <string name="settings_theme">ธีม</string>
+    <string name="settings_theme_system">ตามระบบ</string>
+    <string name="settings_theme_light">สว่าง</string>
+    <string name="settings_theme_dark">มืด</string>
+    <string name="settings_dynamic_color">สีตามวอลเปเปอร์</string>
+    <string name="settings_dynamic_color_summary">ใช้ชุดสีของเครื่อง (Android 12 ขึ้นไป)</string>
+    <string name="settings_dice_color">สีลูกเต๋า</string>
+    <string name="dice_color_ivory">งาช้าง</string>
+    <string name="dice_color_red">แดง</string>
+    <string name="dice_color_blue">น้ำเงิน</string>
+    <string name="dice_color_green">เขียว</string>
+    <string name="dice_color_purple">ม่วง</string>
+    <string name="dice_color_black">ดำ</string>
+    <string name="settings_animation_speed">ความเร็วแอนิเมชัน</string>
+    <string name="settings_animation_fast">เร็ว</string>
+    <string name="settings_animation_normal">ปกติ</string>
+    <string name="settings_animation_off">ปิด</string>
+    <string name="settings_feedback_header">เสียงและการตอบสนอง</string>
+    <string name="settings_sound">เสียง</string>
+    <string name="settings_sound_summary">เล่นเสียงลูกเต๋ากลิ้งเมื่อทอย</string>
+    <string name="settings_haptics">การสั่น</string>
+    <string name="settings_haptics_summary">สั่นเบา ๆ เมื่อทอยและเมื่อผลออก</string>
+    <string name="settings_shake">เขย่าเพื่อทอย</string>
+    <string name="settings_shake_summary">เขย่าเครื่องขณะอยู่หน้าทอยเพื่อทอยเต๋า</string>
+    <string name="settings_keep_screen_on">เปิดหน้าจอค้างไว้</string>
+    <string name="settings_keep_screen_on_summary">หน้าจอไม่ดับระหว่างเล่นเกม</string>
+    <string name="settings_about_header">เกี่ยวกับ</string>
+    <string name="settings_version">เวอร์ชัน %1$s</string>
+    <string name="settings_about_text">แอปทอยเต๋าสำหรับเกมกระดาน เกมสวมบทบาท และเกมวงเพื่อน ใช้ตัวสุ่มแบบปลอดภัยของระบบ ทำงานได้โดยไม่ต้องต่ออินเทอร์เน็ต และไม่เก็บข้อมูลส่วนตัว</string>
+
+    <!-- Accessibility -->
+    <string name="cd_die_result">%1$s ได้ %2$s</string>
+    <string name="cd_total">ผลรวม %1$s</string>
+    <string name="cd_add_die">เพิ่ม %1$s</string>
+    <string name="cd_remove_die">ลด %1$s</string>
+    <string name="cd_modifier_increase">เพิ่มตัวปรับแต้ม</string>
+    <string name="cd_modifier_decrease">ลดตัวปรับแต้ม</string>
+    <string name="cd_modifier_value">ตัวปรับแต้ม %1$s</string>
+    <string name="cd_delete_preset">ลบชุดเต๋า %1$s</string>
+    <string name="cd_frequency_chart">กราฟแท่งความถี่ของแต่ละหน้า %1$s</string>
+    <plurals name="cd_die_in_pool">
+        <item quantity="other">%1$s จำนวน %2$d ลูก</item>
+    </plurals>
+</resources>
