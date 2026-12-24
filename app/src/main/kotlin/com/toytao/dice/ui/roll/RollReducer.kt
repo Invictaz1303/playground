@@ -84,6 +84,20 @@ object RollReducer {
     /** Empties the pool and the table. */
     fun clear(state: RollUiState): RollUiState = loadPool(state, DicePool.EMPTY)
 
+    /**
+     * Takes back a [clear]: [before] returns, settled, as long as the table is still empty.
+     * Once new dice were picked the old ones stay gone, so an undo never overwrites new work.
+     */
+    fun undoClear(state: RollUiState, before: RollUiState): RollUiState {
+        if (!state.pool.isEmpty || state.result != null) return state
+        return before.copy(
+            notationError = null,
+            // The serial only ever grows, so the tray never mistakes this for an old roll.
+            rollSerial = state.rollSerial,
+            isRolling = false,
+        )
+    }
+
     fun toggleLock(state: RollUiState, index: Int): RollUiState {
         val result = state.result ?: return state
         if (!state.canLock) return state

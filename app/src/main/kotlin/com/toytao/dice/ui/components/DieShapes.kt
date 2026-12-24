@@ -51,6 +51,7 @@ internal fun DrawScope.drawDie(type: DieType, value: Int?, palette: DiePalette) 
             val path = silhouette(type, origin, side)
             drawPath(path, palette.body)
             drawPath(path, palette.edge, style = outline)
+            if (type == DieType.D10) drawD10Facets(origin, side, palette.edge, strokeWidth * 0.5f)
         }
     }
 
@@ -68,12 +69,29 @@ private fun silhouette(type: DieType, origin: Offset, side: Float): Path {
     return when (type) {
         DieType.D4 -> pathOf(listOf(at(0.5f, 0.08f), at(0.95f, 0.88f), at(0.05f, 0.88f)))
         DieType.D8 -> pathOf(listOf(at(0.5f, 0.04f), at(0.96f, 0.5f), at(0.5f, 0.96f), at(0.04f, 0.5f)))
-        DieType.D10 -> pathOf(listOf(at(0.5f, 0.03f), at(0.93f, 0.58f), at(0.5f, 0.97f), at(0.07f, 0.58f)))
+        // A kite, widest well below the middle, so it cannot be mistaken for the square d8.
+        DieType.D10 -> pathOf(
+            listOf(at(0.5f, 0.02f), at(D10_RIGHT, D10_WAIST), at(0.5f, 0.98f), at(D10_LEFT, D10_WAIST)),
+        )
         DieType.D12 -> regularPolygon(at(0.5f, 0.52f), side * 0.48f, 5, -90f)
         DieType.D20 -> regularPolygon(at(0.5f, 0.5f), side * 0.48f, 6, -90f)
         DieType.D100 -> regularPolygon(at(0.5f, 0.5f), side * 0.47f, 10, -90f)
         else -> regularPolygon(at(0.5f, 0.5f), side * 0.48f, 8, -67.5f)
     }
+}
+
+private const val D10_LEFT = 0.12f
+private const val D10_RIGHT = 0.88f
+private const val D10_WAIST = 0.68f
+
+/** The two lower faces of a d10, hinted at under the face that carries the number. */
+private fun DrawScope.drawD10Facets(origin: Offset, side: Float, color: Color, width: Float) {
+    fun at(x: Float, y: Float) = Offset(origin.x + x * side, origin.y + y * side)
+    val faint = color.copy(alpha = 0.7f)
+    val meet = at(0.5f, 0.8f)
+    drawLine(faint, at(D10_LEFT, D10_WAIST), meet, width, StrokeCap.Round)
+    drawLine(faint, at(D10_RIGHT, D10_WAIST), meet, width, StrokeCap.Round)
+    drawLine(faint, meet, at(0.5f, 0.98f), width, StrokeCap.Round)
 }
 
 private fun pathOf(points: List<Offset>): Path = Path().apply {

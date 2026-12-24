@@ -8,6 +8,7 @@ import com.toytao.dice.core.GamePresets
 import com.toytao.dice.core.ParseError
 import com.toytao.dice.data.AnimationSpeed
 import com.toytao.dice.ui.roll.Breakdown
+import com.toytao.dice.ui.roll.wrappableNotation
 import com.toytao.dice.ui.roll.RollAction
 import com.toytao.dice.ui.roll.RollReducer
 import com.toytao.dice.ui.roll.RollTiming
@@ -133,15 +134,55 @@ class RollReducerTest {
     }
 
     @Test
+    fun aClearedTableComesBackOnlyWhileNothingNewWasPicked() {
+        var state = RollReducer.selectGame(RollUiState(), GamePresets.HI_LO)
+        state = RollReducer.applyRoll(state, roller.roll(state.pool, 1L), animate = true)
+        val before = state
+        val cleared = RollReducer.clear(state)
+        assertTrue(cleared.pool.isEmpty)
+        assertNull(cleared.result)
+        assertNull(cleared.activeGame)
+
+        val restored = RollReducer.undoClear(cleared, before)
+        assertEquals(before.pool, restored.pool)
+        assertEquals(before.result, restored.result)
+        assertEquals(GamePresets.HI_LO, restored.activeGame)
+        // The dice come back settled, even when they were cleared mid-roll.
+        assertFalse(restored.isRolling)
+        assertEquals(cleared.rollSerial, restored.rollSerial)
+
+        // New dice were picked in the meantime: the undo leaves them alone.
+        val busy = RollReducer.addDie(cleared, DieType.D20)
+        assertEquals(busy, RollReducer.undoClear(busy, before))
+    }
+
+    @Test
     fun breakdownListsKeptDiceAndModifier() {
         val pool = DicePool.of(DieType.D6, 3, modifier = -2)
         val result = roller.roll(pool, 1L)
         val values = result.values
         assertEquals(
-            "${values[0]} + ${values[1]} + ${values[2]} \u2212 2 = ${Breakdown.signed(result.total, false)}",
+            "${values[0]} + ${values[1]} + ${values[2]} \u2212\u00A02\u00A0=\u00A0${Breakdown.signed(result.total, false)}",
             Breakdown.build(result),
         )
         assertNull(Breakdown.build(roller.roll(DicePool.of(DieType.D20), 1L)))
+    }
+
+    @Test
+    fun breakdownOfManyDiceSumsThemAndIsLeftOutWhenItOnlyRepeatsTheTotal() {
+        val many = roller.roll(DicePool.of(DieType.D6, 40), 1L)
+        assertNull(Breakdown.build(many))
+        val withModifier = roller.roll(DicePool.of(DieType.D6, 40, modifier = 5), 1L)
+        assertEquals("${withModifier.diceTotal} +\u00A05\u00A0=\u00A0${withModifier.total}", Breakdown.build(withModifier))
+    }
+
+    @Test
+    fun notationWrapsBetweenTermsOnly() {
+        assertEquals("2d6", wrappableNotation("2d6"))
+        assertEquals("2d6\u200B+1d20kh1\u200B-3", wrappableNotation("2d6+1d20kh1-3"))
+        // A lone modifier keeps its sign where it is; nothing is lost when the breaks are removed.
+        assertEquals("-3", wrappableNotation("-3"))
+        assertEquals("1d4+3d6+1d100", wrappableNotation("1d4+3d6+1d100").replace("\u200B", ""))
     }
 
     @Test

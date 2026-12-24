@@ -42,6 +42,7 @@ import com.toytao.dice.ui.components.DiePalette
 import com.toytao.dice.ui.components.DieView
 import com.toytao.dice.ui.components.ScreenTitle
 import com.toytao.dice.ui.components.SectionHeader
+import com.toytao.dice.ui.roll.wrappableNotation
 
 /** Built-in games and the user's saved pools. Picking one loads it into the roll screen. */
 @Composable
@@ -186,7 +187,7 @@ private fun PresetCard(
                     Text(text = description, style = MaterialTheme.typography.bodyMedium)
                 }
                 Text(
-                    text = notation,
+                    text = wrappableNotation(notation),
                     style = MaterialTheme.typography.labelLarge,
                     fontFamily = FontFamily.Monospace,
                     color = MaterialTheme.colorScheme.primary,

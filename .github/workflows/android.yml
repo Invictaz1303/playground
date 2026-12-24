@@ -31,6 +31,14 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      # Robolectric downloads its Android runtime (about 200 MB) from Maven Central while the
+      # tests run, outside Gradle's own cache.
+      - name: Cache Robolectric runtime
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml', 'app/src/test/resources/robolectric.properties') }}
+
       - name: Test, lint and assemble
         run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 

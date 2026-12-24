@@ -27,14 +27,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import android.text.format.DateFormat
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.toytao.dice.R
 import com.toytao.dice.core.GameEvaluator
@@ -53,11 +58,36 @@ import com.toytao.dice.ui.games.OutcomeFormatter
 import com.toytao.dice.ui.games.resolveLine
 import com.toytao.dice.ui.roll.Breakdown
 import com.toytao.dice.ui.roll.formatOneDecimal
-import java.text.DateFormat
+import com.toytao.dice.ui.roll.wrappableNotation
+import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 import kotlin.math.roundToInt
 
 private const val MAX_DICE_SHOWN = 12
+
+/**
+ * Writes the time of a roll as briefly as it can be without being ambiguous: the time alone for
+ * today, day and month with the time for the rest of this year, the full date for older rolls.
+ * (The numeric short date, "23/12/26", could be read as 2023 or 2026.)
+ */
+private class HistoryTimeFormats(locale: Locale, use24Hour: Boolean) {
+    private val zone: TimeZone = TimeZone.getDefault()
+    private val formats: Map<HistoryTimeDetail, SimpleDateFormat> = run {
+        val time = if (use24Hour) "Hm" else "hm"
+        mapOf(
+            HistoryTimeDetail.TIME to time,
+            HistoryTimeDetail.DAY_AND_TIME to "dMMM$time",
+            HistoryTimeDetail.FULL_DATE to "dMMMy",
+        ).mapValues { (_, skeleton) ->
+            SimpleDateFormat(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+        }
+    }
+
+    fun format(timestamp: Long, now: Long): String =
+        formats.getValue(historyTimeDetail(timestamp, now, zone)).format(Date(timestamp))
+}
 
 /** Past rolls, newest first, under a summary of everything rolled so far. */
 @Composable
@@ -69,9 +99,9 @@ fun HistoryScreen(
 ) {
     var confirmClear by rememberSaveable { mutableStateOf(false) }
     val locale = LocalConfiguration.current.locales[0]
-    val timeFormat = remember(locale) {
-        DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale)
-    }
+    val use24Hour = DateFormat.is24HourFormat(LocalContext.current)
+    val timeFormats = remember(locale, use24Hour) { HistoryTimeFormats(locale, use24Hour) }
+    val now = remember { System.currentTimeMillis() }
 
     LazyColumn(
         modifier = Modifier
@@ -108,7 +138,11 @@ fun HistoryScreen(
                 items = state.entries,
                 key = { index, entry -> "${entry.result.timestamp}_${entry.result.rollNumber}_$index" },
             ) { _, entry ->
-                HistoryRow(entry = entry, time = timeFormat.format(Date(entry.result.timestamp)), palette = palette)
+                HistoryRow(
+                    entry = entry,
+                    time = timeFormats.format(entry.result.timestamp, now),
+                    palette = palette,
+                )
             }
         }
     }
@@ -222,14 +256,17 @@ private fun HistoryRow(entry: HistoryEntry, time: String, palette: DiePalette) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Only the notation is monospaced; a Thai game name in a monospace face is
+                // spaced far too wide.
+                val gameTitle = if (rule != null) stringResource(GameInfo.titleRes(rule)) else null
                 Text(
-                    text = if (rule != null) {
-                        stringResource(GameInfo.titleRes(rule)) + " · " + result.notation
-                    } else {
-                        result.notation
+                    text = buildAnnotatedString {
+                        if (gameTitle != null) append("$gameTitle · ")
+                        withStyle(SpanStyle(fontFamily = FontFamily.Monospace)) {
+                            append(wrappableNotation(result.notation))
+                        }
                     },
                     style = MaterialTheme.typography.titleSmall,
-                    fontFamily = FontFamily.Monospace,
                 )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -256,7 +293,8 @@ private fun HistoryRow(entry: HistoryEntry, time: String, palette: DiePalette) {
                         )
                     }
                 }
-                if (outcome != null) {
+                // A coin row already says heads or tails on the coin and on the right.
+                if (outcome != null && coinText == null) {
                     Text(
                         text = OutcomeFormatter.format(outcome).resolveLine(),
                         style = MaterialTheme.typography.bodyMedium,

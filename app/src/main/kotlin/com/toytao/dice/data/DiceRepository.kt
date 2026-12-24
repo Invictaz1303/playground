@@ -2,6 +2,7 @@ package com.toytao.dice.data
 
 import com.toytao.dice.core.DicePool
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -72,7 +73,12 @@ class DiceRepository(
                     directory.mkdirs()
                     val target = File(directory, name)
                     val temp = File(directory, "$name.tmp")
-                    temp.writeText(json.encodeToString(serializer, value), Charsets.UTF_8)
+                    FileOutputStream(temp).use { out ->
+                        out.write(json.encodeToString(serializer, value).toByteArray(Charsets.UTF_8))
+                        // On disk before the rename: without this a power cut shortly after the
+                        // rename can leave an empty file under the real name.
+                        out.fd.sync()
+                    }
                     if (!temp.renameTo(target)) {
                         target.delete()
                         if (!temp.renameTo(target)) temp.delete()

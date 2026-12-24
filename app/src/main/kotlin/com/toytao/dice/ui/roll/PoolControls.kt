@@ -52,33 +52,27 @@ fun PoolSummary(pool: DicePool, expected: Double?, modifier: Modifier = Modifier
             )
         } else {
             Text(
-                text = pool.toNotation(),
+                text = wrappableNotation(pool.toNotation()),
                 style = MaterialTheme.typography.titleLarge,
                 fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.Bold,
             )
-            Text(
-                text = pluralStringResource(
-                    R.plurals.pool_dice_count,
-                    pool.totalDice,
-                    pool.totalDice,
-                    DicePool.MAX_DICE,
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            // One line: how many dice, what they can add up to, and what to expect.
+            val facts = ArrayList<String>(3)
+            facts += pluralStringResource(
+                R.plurals.pool_dice_count,
+                pool.totalDice,
+                pool.totalDice,
+                DicePool.MAX_DICE,
             )
-            val range = stringResource(
+            facts += stringResource(
                 R.string.pool_range,
                 Breakdown.signed(pool.minTotal, parenthesise = false),
                 Breakdown.signed(pool.maxTotal, parenthesise = false),
             )
-            val text = if (expected == null) {
-                range
-            } else {
-                range + " · " + stringResource(R.string.pool_average, formatOneDecimal(expected))
-            }
+            if (expected != null) facts += stringResource(R.string.pool_average, formatOneDecimal(expected))
             Text(
-                text = text,
+                text = facts.joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

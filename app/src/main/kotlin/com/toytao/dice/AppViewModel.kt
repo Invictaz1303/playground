@@ -52,7 +52,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** One-off notices shown as a snackbar. */
-enum class UiMessage { PRESET_SAVED, PRESET_DELETED, HISTORY_CLEARED, DICE_LIMIT_REACHED }
+enum class UiMessage { PRESET_SAVED, PRESET_DELETED, HISTORY_CLEARED, DICE_LIMIT_REACHED, POOL_CLEARED }
 
 /**
  * The single view model of the app. It owns the roll state, the history, the saved presets and
@@ -125,7 +125,24 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     /** Live input from the notation field. */
     fun onNotationChanged(text: String) = _roll.update { RollReducer.applyNotation(it, text) }
 
-    fun clearPool() = _roll.update { RollReducer.clear(it) }
+    /** The table as it was just before the last [clearPool], until it is restored or outdated. */
+    private var beforeClear: RollUiState? = null
+
+    /** Empties the pool and the table. The snackbar it triggers offers [undoClear]. */
+    fun clearPool() {
+        val before = _roll.value
+        if (before.pool.isEmpty && before.result == null) return
+        beforeClear = before
+        _roll.update { RollReducer.clear(it) }
+        _messages.tryEmit(UiMessage.POOL_CLEARED)
+    }
+
+    /** Puts back what [clearPool] removed, unless the user has started something new since. */
+    fun undoClear() {
+        val before = beforeClear ?: return
+        beforeClear = null
+        _roll.update { RollReducer.undoClear(it, before) }
+    }
 
     // ---- Games and presets --------------------------------------------------------------
 

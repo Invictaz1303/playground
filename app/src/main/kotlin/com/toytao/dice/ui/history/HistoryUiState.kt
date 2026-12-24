@@ -3,6 +3,8 @@ package com.toytao.dice.ui.history
 import com.toytao.dice.core.DieType
 import com.toytao.dice.core.HistoryStats
 import com.toytao.dice.data.HistoryEntry
+import java.util.Calendar
+import java.util.TimeZone
 
 /** The history list (newest first) with its summary statistics. */
 data class HistoryUiState(
@@ -40,5 +42,19 @@ data class HistoryUiState(
             if (DieType.D6 in candidates) return DieType.D6
             return candidates.maxByOrNull { stats.diceCount(it) }
         }
+    }
+}
+
+/** How much of a roll's date has to be written for it to be unambiguous. */
+enum class HistoryTimeDetail { TIME, DAY_AND_TIME, FULL_DATE }
+
+/** The detail needed for a roll made at [timestamp] when the list is read at [now]. */
+fun historyTimeDetail(timestamp: Long, now: Long, zone: TimeZone): HistoryTimeDetail {
+    val rolled = Calendar.getInstance(zone).apply { timeInMillis = timestamp }
+    val today = Calendar.getInstance(zone).apply { timeInMillis = now }
+    return when {
+        rolled.get(Calendar.YEAR) != today.get(Calendar.YEAR) -> HistoryTimeDetail.FULL_DATE
+        rolled.get(Calendar.DAY_OF_YEAR) != today.get(Calendar.DAY_OF_YEAR) -> HistoryTimeDetail.DAY_AND_TIME
+        else -> HistoryTimeDetail.TIME
     }
 }

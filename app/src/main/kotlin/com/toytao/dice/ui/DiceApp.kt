@@ -22,13 +22,16 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -37,14 +40,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.toytao.dice.AppViewModel
 import com.toytao.dice.R
 import com.toytao.dice.UiMessage
 import com.toytao.dice.data.AppSettings
-import com.toytao.dice.feedback.ShakeToRollEffect
 import com.toytao.dice.ui.components.toPalette
 import com.toytao.dice.ui.games.GamesScreen
 import com.toytao.dice.ui.history.HistoryScreen
@@ -66,11 +70,12 @@ private fun messageRes(message: UiMessage): Int = when (message) {
     UiMessage.PRESET_DELETED -> R.string.message_preset_deleted
     UiMessage.HISTORY_CLEARED -> R.string.message_history_cleared
     UiMessage.DICE_LIMIT_REACHED -> R.string.message_dice_limit
+    UiMessage.POOL_CLEARED -> R.string.message_pool_cleared
 }
 
 /**
  * The app shell: a bottom bar in portrait, a navigation rail in landscape, and the selected
- * screen in between. Also hosts snackbars, shake-to-roll and the keep-screen-on flag.
+ * screen in between. Also hosts snackbars and the keep-screen-on flag.
  */
 @Composable
 fun DiceApp(viewModel: AppViewModel, settings: AppSettings) {
@@ -88,25 +93,40 @@ fun DiceApp(viewModel: AppViewModel, settings: AppSettings) {
             UiMessage.PRESET_DELETED to stringResource(messageRes(UiMessage.PRESET_DELETED)),
             UiMessage.HISTORY_CLEARED to stringResource(messageRes(UiMessage.HISTORY_CLEARED)),
             UiMessage.DICE_LIMIT_REACHED to stringResource(messageRes(UiMessage.DICE_LIMIT_REACHED)),
+            UiMessage.POOL_CLEARED to stringResource(messageRes(UiMessage.POOL_CLEARED)),
         ),
     )
+    val undoLabel by rememberUpdatedState(stringResource(R.string.action_undo))
     LaunchedEffect(viewModel) {
         // A new message replaces the one on screen: cancelling showSnackbar dismisses it.
         viewModel.messages.collectLatest { message ->
             val text = messageTexts[message] ?: return@collectLatest
-            snackbarHostState.showSnackbar(text)
+            if (message == UiMessage.POOL_CLEARED) {
+                // Clearing takes one tap and no confirmation, so it can be taken back.
+                val answer = snackbarHostState.showSnackbar(
+                    message = text,
+                    actionLabel = undoLabel,
+                    duration = SnackbarDuration.Long,
+                )
+                if (answer == SnackbarResult.ActionPerformed) viewModel.undoClear()
+            } else {
+                snackbarHostState.showSnackbar(text)
+            }
         }
     }
 
-    ShakeToRollEffect(enabled = settings.shakeToRoll && tab == AppTab.ROLL, onShake = viewModel::roll)
     KeepScreenOn(settings.keepScreenOn)
 
     val useRail = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    // The roll buttons are pinned to the bottom of the roll screen, right where a snackbar
+    // appears. The snackbar is lifted above them, so a message never hides or blocks the button.
+    var rollButtonsHeight by remember { mutableIntStateOf(0) }
+    val snackbarLift = if (tab == AppTab.ROLL) with(LocalDensity.current) { rollButtonsHeight.toDp() } else 0.dp
     val palette = settings.diceColor.toPalette()
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SnackbarHost(snackbarHostState, modifier = Modifier.padding(bottom = snackbarLift)) },
         bottomBar = {
             if (!useRail) {
                 NavigationBar {
@@ -144,7 +164,13 @@ fun DiceApp(viewModel: AppViewModel, settings: AppSettings) {
             Box(modifier = Modifier.weight(1f)) {
                 val noPadding = androidx.compose.foundation.layout.PaddingValues()
                 when (tab) {
-                    AppTab.ROLL -> RollScreen(rollState, settings, viewModel, noPadding)
+                    AppTab.ROLL -> RollScreen(
+                        state = rollState,
+                        settings = settings,
+                        viewModel = viewModel,
+                        contentPadding = noPadding,
+                        onRollButtonsHeightChanged = { rollButtonsHeight = it },
+                    )
                     AppTab.GAMES -> GamesScreen(
                         presets = presets,
                         activeGameId = rollState.activeGame?.id,

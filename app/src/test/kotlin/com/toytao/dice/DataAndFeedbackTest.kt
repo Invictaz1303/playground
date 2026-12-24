@@ -13,8 +13,12 @@ import com.toytao.dice.data.LastSession
 import com.toytao.dice.data.SavedPreset
 import com.toytao.dice.feedback.DiceSoundSynth
 import com.toytao.dice.feedback.ShakeGate
+import com.toytao.dice.ui.history.HistoryTimeDetail
 import com.toytao.dice.ui.history.HistoryUiState
+import com.toytao.dice.ui.history.historyTimeDetail
 import java.io.File
+import java.util.Calendar
+import java.util.TimeZone
 import kotlin.math.abs
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -124,5 +128,34 @@ class DataAndFeedbackTest {
         assertTrue(gate.onSample(2.5f, 10L))
         assertFalse(gate.onSample(3.0f, 500L))
         assertTrue(gate.onSample(3.0f, 1_200L))
+    }
+
+    @Test
+    fun historyTimesAreWrittenAsBrieflyAsIsUnambiguous() {
+        val zone = TimeZone.getTimeZone("Asia/Bangkok")
+        fun at(year: Int, month: Int, day: Int, hour: Int): Long =
+            Calendar.getInstance(zone).apply {
+                clear()
+                set(year, month - 1, day, hour, 0)
+            }.timeInMillis
+        val now = at(2026, 12, 24, 15)
+        assertEquals(HistoryTimeDetail.TIME, historyTimeDetail(at(2026, 12, 24, 0), now, zone))
+        assertEquals(HistoryTimeDetail.DAY_AND_TIME, historyTimeDetail(at(2026, 12, 23, 23), now, zone))
+        assertEquals(HistoryTimeDetail.DAY_AND_TIME, historyTimeDetail(at(2026, 1, 1, 0), now, zone))
+        assertEquals(HistoryTimeDetail.FULL_DATE, historyTimeDetail(at(2025, 12, 24, 15), now, zone))
+        // The same instant is still "yesterday" for a reader further west.
+        assertEquals(
+            HistoryTimeDetail.DAY_AND_TIME,
+            historyTimeDetail(at(2026, 12, 24, 0), now, TimeZone.getTimeZone("UTC")),
+        )
+    }
+
+    @Test
+    fun repositoryLeavesNoTemporaryFilesBehind() = runBlocking {
+        val directory = File(folder.root, "dice")
+        val repository = DiceRepository(directory)
+        repeat(3) { repository.saveLastSession(LastSession(DicePool.of(DieType.D6, it + 1), null)) }
+        assertEquals(listOf("last_pool.json"), directory.list()!!.toList())
+        assertEquals(LastSession(DicePool.of(DieType.D6, 3), null), repository.loadLastSession())
     }
 }

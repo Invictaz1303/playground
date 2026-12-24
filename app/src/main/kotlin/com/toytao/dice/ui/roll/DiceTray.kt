@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,11 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,10 +46,13 @@ import kotlinx.coroutines.delay
 
 private const val DROPPED_ALPHA = 0.38f
 private const val FACE_CHANGES = 12
+private const val LOCKED_SCALE = 0.8f
 
 /**
- * The rolled dice. Each roll ([rollSerial] changes) makes every unlocked die tumble: it spins,
- * swells and flickers through random faces before settling, one die slightly after the other.
+ * The rolled dice. While [isRolling] every unlocked die tumbles: it spins, swells and flickers
+ * through random faces before settling, one die slightly after the other. The view model decides
+ * when a roll is over; the moment it says so every die shows its real face, also when the
+ * animation was restarted by a rotation and has not caught up yet.
  * Tapping a die locks or unlocks it when [lockEnabled] is true; otherwise the dice are not buttons.
  */
 @Composable
@@ -66,42 +66,32 @@ fun DiceTray(
     onToggleLock: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // The serial whose animation has finished. Saved, so a rotation does not replay old rolls.
-    // The tray first appears after the first roll has already started ([isRolling]), and that
-    // roll must tumble too; a tray that reappears with settled dice (tab switch) must not.
-    var settledSerial by rememberSaveable {
-        mutableIntStateOf(if (isRolling) rollSerial - 1 else rollSerial)
-    }
     val movingCount = result.dice.count { !it.locked }
-    LaunchedEffect(rollSerial) {
-        if (rollSerial != settledSerial) {
-            delay(RollTiming.totalMillis(speed, movingCount).toLong())
-            settledSerial = rollSerial
-        }
-    }
-
+    val count = result.dice.size
     val dieSize = when {
-        result.dice.size <= 6 -> 72.dp
-        result.dice.size <= 15 -> 60.dp
-        else -> 52.dp
+        count <= 6 -> 72.dp
+        count <= 15 -> 60.dp
+        count <= 24 -> 52.dp
+        else -> 44.dp
     }
+    // A full tray is packed a little tighter, so 40 dice stay on one screen.
+    val gap = if (count > 24) 6.dp else 8.dp
     val stagger = RollTiming.staggerMillis(speed, movingCount)
     val duration = RollTiming.dieMillis(speed)
 
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(gap),
     ) {
         var movingIndex = 0
         result.dice.forEachIndexed { index, die ->
             val order = if (die.locked) 0 else movingIndex++
-            val tumbles = !die.locked && duration > 0 && rollSerial != settledSerial
             TrayDie(
                 die = die,
                 index = index,
                 rollSerial = rollSerial,
-                tumbles = tumbles,
+                tumbles = isRolling && !die.locked && duration > 0,
                 startDelayMillis = order * stagger,
                 durationMillis = duration,
                 size = dieSize,
@@ -134,6 +124,10 @@ private fun TrayDie(
             progress.animateTo(1f, tween(durationMillis, easing = LinearOutSlowInEasing))
         }
     }
+    // The roll is over (or this die was never part of it): show the real face at once.
+    LaunchedEffect(rollSerial, tumbles) {
+        if (!tumbles) progress.snapTo(1f)
+    }
 
     val fraction = progress.value
     val rolling = fraction < 1f
@@ -153,11 +147,22 @@ private fun TrayDie(
         die.dropped -> droppedText
         else -> null
     }
+    val slot = RoundedCornerShape(12.dp)
 
     Box(
         modifier = Modifier
             .size(size)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(slot)
+            .then(
+                // A held die sits in a framed slot, so it stands out from the ones still in play.
+                if (die.locked) {
+                    Modifier
+                        .background(MaterialTheme.colorScheme.secondaryContainer)
+                        .border(2.dp, MaterialTheme.colorScheme.secondary, slot)
+                } else {
+                    Modifier
+                },
+            )
             .then(
                 if (lockEnabled) {
                     Modifier.clickable(
@@ -181,7 +186,7 @@ private fun TrayDie(
             type = die.type,
             value = shownValue,
             palette = palette,
-            size = size,
+            size = if (die.locked) size * LOCKED_SCALE else size,
             modifier = Modifier
                 .clearAndSetSemantics { }
                 .graphicsLayer {
@@ -197,7 +202,7 @@ private fun TrayDie(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(2.dp)
-                    .size(22.dp)
+                    .size(20.dp)
                     .background(MaterialTheme.colorScheme.secondary, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
@@ -205,7 +210,7 @@ private fun TrayDie(
                     imageVector = Icons.Filled.Lock,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSecondary,
-                    modifier = Modifier.size(14.dp),
+                    modifier = Modifier.size(13.dp),
                 )
             }
         }

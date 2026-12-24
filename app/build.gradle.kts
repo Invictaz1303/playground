@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -42,6 +43,30 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    testOptions {
+        unitTests {
+            // Robolectric needs the merged resources and manifest of the app.
+            isIncludeAndroidResources = true
+            all { test ->
+                // Screenshot tests only record PNGs for a human to look at; nothing is compared.
+                // They are slow, so they run only on request:
+                //   ./gradlew :app:testDebugUnitTest -Pscreenshots [-Pscreenshots.dir=/some/dir]
+                val screenshots = providers.gradleProperty("screenshots").isPresent
+                if (screenshots) {
+                    val dir = providers.gradleProperty("screenshots.dir").orNull
+                        ?: layout.buildDirectory.dir("outputs/screenshots").get().asFile.path
+                    test.systemProperty("roborazzi.test.record", "true")
+                    test.systemProperty("screenshots.dir", dir)
+                    test.outputs.upToDateWhen { false }
+                } else {
+                    test.exclude("**/screenshots/**")
+                }
+                test.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                test.maxHeapSize = "2g"
+            }
+        }
     }
 
     packaging {
@@ -85,7 +110,17 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // The empty host activity that Compose UI tests fall back to.
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
 }

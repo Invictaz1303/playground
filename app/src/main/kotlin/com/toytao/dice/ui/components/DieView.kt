@@ -42,7 +42,12 @@ fun DieView(
                 2 -> 0.34f
                 3 -> 0.26f
                 else -> 0.2f
-            } * if (type == DieType.D4) 0.8f else 1f
+            } * when (type) {
+                DieType.D4 -> 0.8f
+                // The number sits in the upper face of the kite, which is narrower than the box.
+                DieType.D10 -> 0.88f
+                else -> 1f
+            }
             // The text is part of the drawing, so it scales with the die, not with the font setting.
             val fontSize = with(LocalDensity.current) { (size * scale).toSp() }
             Text(
@@ -79,7 +84,7 @@ private fun glyphColumns(text: String): Int = text.count { char ->
 /** Moves the number to the visual centre of shapes whose centroid is not the box centre. */
 private fun verticalNudge(type: DieType): Float = when (type) {
     DieType.D4 -> 0.13f
-    DieType.D10 -> 0.03f
+    DieType.D10 -> -0.05f
     DieType.D12 -> 0.02f
     else -> 0f
 }
