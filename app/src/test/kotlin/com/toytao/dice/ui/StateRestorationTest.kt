@@ -148,7 +148,9 @@ class StateRestorationTest : MainActivityTestBase() {
         roll()
 
         restartProcess()
-        // The dice are back, the table is empty until the next roll.
+        // The dice are back, the table is empty until the next roll. The stored session is read
+        // on a background thread after the first frame, so it is waited for.
+        waitFor("the stored dice to come back") { exists(hasText(shown("2d10+3"))) }
         poolNotation("2d10+3").assertExists()
         notationField().assertTextContains("2d10+3")
         assertTrue(shownDice().isEmpty())
@@ -168,6 +170,7 @@ class StateRestorationTest : MainActivityTestBase() {
         compose.onNode(hasClickAction() and hasText(str(GameInfo.titleRes(GamePresets.HI_LO.rule)))).performClick()
         compose.waitForIdle()
         restartProcess()
+        waitFor("the stored game to come back") { exists(hasText(shown("3d6"))) }
         screenTitle(str(GameInfo.titleRes(GamePresets.HI_LO.rule))).assertExists()
         poolNotation("3d6").assertExists()
         roll()
