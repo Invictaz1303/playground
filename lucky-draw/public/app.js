@@ -167,6 +167,61 @@ function wheelSegments() {
     ? prizesOf('wheel').filter(p => left(p) > 0).map(p => ({ label: p.name, ref: p }))
     : eligible('wheel').map(e => ({ label: e.name, ref: e }));
 }
+// แบ่งข้อความเป็นไม่เกิน k บรรทัดให้บรรทัดยาวสุดสั้นที่สุด — split คือวิธีหาจุดตัด
+const wordSeg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+const bySpace = t => t.split(/(?<= )/);
+const byWord = t => (wordSeg ? [...wordSeg.segment(t)].map(s => s.segment) : bySpace(t));
+function splitLines(x, text, k, split) {
+  if (k === 1) return [text];
+  const parts = split(text);
+  let best = [text], bestW = x.measureText(text).width;
+  for (let i = 1; i < parts.length; i++) {
+    const cand = [parts.slice(0, i).join('').trim(), ...splitLines(x, parts.slice(i).join('').trim(), k - 1, split)];
+    const w = Math.max(...cand.map(t => x.measureText(t).width));
+    if (cand.every(Boolean) && w < bestW) { best = cand; bestW = w; }
+  }
+  return best;
+}
+// หาขนาดตัวอักษรใหญ่สุดที่ชื่อเต็มลงช่องได้ (1–3 บรรทัด) ถ้าเล็กสุดแล้วยังไม่พอจึงตัดท้ายด้วย …
+const labelCache = new Map();
+function fitLabel(x, text, r, a, maxFs) {
+  const key = [text, r, a].join('|');
+  if (labelCache.has(key)) return labelCache.get(key);
+  const font = fs => { x.font = `500 ${fs}px Kanit, sans-serif`; };
+  const minFs = Math.min(maxFs, 9), maxW = r - 14 - 40;
+  // ปลายด้านในของทุกบรรทัดต้องไม่ล้ำเส้นแบ่งช่อง
+  const fits = (lines, fs) => lines.every((t, i) => {
+    const w = x.measureText(t).width;
+    if (w > maxW) return false;
+    if (a >= Math.PI) return true;
+    const y = lines.length === 1 ? 0.4 * fs : (Math.abs(i - (lines.length - 1) / 2) + 0.5) * fs * 1.2;
+    return (r - 14 - w) * Math.tan(a / 2) >= y;
+  });
+  const largest = split => {
+    font(maxFs);
+    const layouts = [1, 2, 3].map(k => splitLines(x, text, k, split));
+    for (let fs = maxFs; fs >= minFs; fs -= 1) {
+      font(fs);
+      const lines = layouts.find(l => fits(l, fs));
+      if (lines) return { lines, fs };
+    }
+    return null;
+  };
+  // ตัดบรรทัดที่ช่องว่างก่อน จะตัดกลางวลีก็ต่อเมื่อช่วยให้ตัวอักษรใหญ่ขึ้นมาก
+  let out = largest(bySpace);
+  if (!out || out.fs < maxFs * 0.65) {
+    const w = largest(byWord);
+    if (w && (!out || out.fs < w.fs * 0.7)) out = w;
+  }
+  if (!out) {
+    font(minFs);
+    let t = text;
+    while (t.length > 1 && !fits([t + '…'], minFs)) t = t.slice(0, -1);
+    out = { lines: [t + '…'], fs: minFs };
+  }
+  labelCache.set(key, out);
+  return out;
+}
 function drawWheel(segs) {
   const c = $('#wheel'); if (!c) return;
   const dpr = window.devicePixelRatio || 1, size = c.clientWidth;
@@ -180,10 +235,10 @@ function drawWheel(segs) {
     if (n <= 120) {
       const fs = Math.max(8, Math.min(26, r / 10, (r * a) / 1.6, 300 / Math.sqrt(n)));
       x.save(); x.rotate(i * a + a / 2); x.textAlign = 'right'; x.textBaseline = 'middle';
-      x.fillStyle = '#1b1035'; x.font = `500 ${fs}px Kanit, sans-serif`;
-      let t = segs[i].label; const maxW = r * 0.68;
-      while (x.measureText(t).width > maxW && t.length > 2) t = t.slice(0, -2) + '…';
-      x.fillText(t, r - 14, 0); x.restore();
+      const { lines, fs: size } = fitLabel(x, segs[i].label, r, a, fs);
+      x.fillStyle = '#1b1035'; x.font = `500 ${size}px Kanit, sans-serif`;
+      lines.forEach((t, k) => x.fillText(t, r - 14, (k - (lines.length - 1) / 2) * size * 1.2));
+      x.restore();
     }
   }
   x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.lineWidth = 8; x.strokeStyle = '#ffd35c'; x.stroke();
@@ -209,6 +264,7 @@ function viewWheel() {
       <button class="primary" data-act="spin">🎡 หมุน!</button>
       <p class="muted">${isPrize ? `${segs.length} ช่อง · ทุกช่องมีโอกาสเท่ากัน` : `${segs.length} รายชื่อ`}</p>`}
     </div>`;
+  labelCache.clear();
   if (segs.length >= 2) drawWheel(segs);
 }
 async function spin() {
@@ -522,6 +578,7 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'gname') gameStart(); });
 $('#fs').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+document.fonts?.ready.then(() => { if (ui.tab === 'wheel' && !ui.busy) viewWheel(); });
 addEventListener('resize', () => { if (ui.tab === 'wheel' && !ui.busy) viewWheel(); });
 if (!S.employees.length && !S.prizes.length) ui.tab = 'admin';
 render();
